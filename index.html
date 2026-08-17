@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Todoify - Task Manager</title>
+
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app">
+
+    
+
+    <aside class="sidebar">
+
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fa-solid fa-check"></i>
+            </div>
+
+            <div>
+                <h2>Todoify</h2>
+                <span>Get things done</span>
+            </div>
+        </div>
+
+
+        
+
+        <nav class="navigation">
+
+            <button class="nav-item active" data-filter="all">
+                <i class="fa-solid fa-house"></i>
+                <span>All Tasks</span>
+                <b id="sideTotal">0</b>
+            </button>
+
+            <button class="nav-item" data-filter="today">
+                <i class="fa-regular fa-calendar"></i>
+                <span>Today</span>
+                <b id="sideToday">0</b>
+            </button>
+
+            <button class="nav-item" data-filter="completed">
+                <i class="fa-regular fa-circle-check"></i>
+                <span>Completed</span>
+                <b id="sideCompleted">0</b>
+            </button>
+
+            <button class="nav-item" data-filter="important">
+                <i class="fa-regular fa-star"></i>
+                <span>Important</span>
+                <b id="sideImportant">0</b>
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-divider"></div>
+
+
+    
+
+        <div class="category-section">
+
+            <p class="section-title">CATEGORIES</p>
+
+            <button class="category-item" data-category="Work">
+                <span>
+                    <i class="category-dot work"></i>
+                    Work
+                </span>
+
+                <b id="workCount">0</b>
+            </button>
+
+            <button class="category-item" data-category="Study">
+                <span>
+                    <i class="category-dot study"></i>
+                    Study
+                </span>
+
+                <b id="studyCount">0</b>
+            </button>
+
+            <button class="category-item" data-category="Personal">
+                <span>
+                    <i class="category-dot personal"></i>
+                    Personal
+                </span>
+
+                <b id="personalCount">0</b>
+            </button>
+
+            <button class="category-item" data-category="Other">
+                <span>
+                    <i class="category-dot other"></i>
+                    Other
+                </span>
+
+                <b id="otherCount">0</b>
+            </button>
+
+        </div>
+
+        <div class="motivation">
+
+            <div class="motivation-icon">
+                🚀
+            </div>
+
+            <h3>Stay productive!</h3>
+
+            <p>
+                 Keep going and achieve more every day!
+            </p>
+
+        </div>
+
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <button class="menu-btn" id="menuBtn">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <div class="top-actions">
+
+                <button id="lightBtn" class="icon-btn">
+                    <i class="fa-regular fa-sun"></i>
+                </button>
+
+                <button id="darkBtn" class="icon-btn">
+                    <i class="fa-regular fa-moon"></i>
+                </button>
+
+                <div class="profile">
+                    U
+                </div>
+
+            </div>
+
+        </header>
+        <section class="page-header">
+
+            <h1>My Tasks </h1>
+
+        </section>
+
+        <section class="add-task-card">
+
+            <h2>Add a new task</h2>
+
+            <div class="add-task-form">
+
+                <input
+                    type="text"
+                    id="taskInput"
+                    placeholder="What do you want to accomplish?"
+                >
+
+                <select id="categoryInput">
+
+                    <option value="Work">Work</option>
+                    <option value="Study">Study</option>
+                    <option value="Personal">Personal</option>
+                    <option value="Other">Other</option>
+
+                </select>
+
+                <input
+                    type="date"
+                    id="dateInput"
+                >
+
+                <button id="addTaskBtn" class="add-btn">
+                    <i class="fa-solid fa-plus"></i>
+                    Add Task
+                </button>
+
+            </div>
+
+        </section>
+
+
+        
+
+        <section class="stats-grid">
+
+            <div class="stat-card total-card">
+
+                <div class="stat-icon">
+                    <i class="fa-solid fa-list-check"></i>
+                </div>
+
+                <div>
+                    <strong id="totalTasks">0</strong>
+                    <span>Total Tasks</span>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card pending-card">
+
+                <div class="stat-icon">
+                    <i class="fa-regular fa-clock"></i>
+                </div>
+
+                <div>
+                    <strong id="pendingTasks">0</strong>
+                    <span>Pending</span>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card completed-card">
+
+                <div class="stat-icon">
+                    <i class="fa-regular fa-circle-check"></i>
+                </div>
+
+                <div>
+                    <strong id="completedTasks">0</strong>
+                    <span>Completed</span>
+                </div>
+
+            </div>
+
+
+            <div class="stat-card important-card">
+
+                <div class="stat-icon">
+                    <i class="fa-regular fa-star"></i>
+                </div>
+
+                <div>
+                    <strong id="importantTasks">0</strong>
+                    <span>Important</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+       
+
+        <section class="tasks-card">
+
+            
+            <div class="task-toolbar">
+
+                <div class="filters">
+
+                    <button class="filter active" data-filter="all">
+                        All
+                    </button>
+
+                    <button class="filter" data-filter="pending">
+                        Pending
+                    </button>
+
+                    <button class="filter" data-filter="completed">
+                        Completed
+                    </button>
+
+                </div>
+
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search tasks..."
+                    >
+
+                </div>
+
+            </div>
+
+
+           
+
+            <div id="taskList" class="task-list"></div>
+
+
+           
+
+            <div id="emptyState" class="empty-state">
+
+                <div class="empty-icon">
+                    <i class="fa-regular fa-clipboard"></i>
+                </div>
+
+                <h3>No tasks found</h3>
+
+                <p>
+                    Add a task and start being productive!
+                </p>
+
+            </div>
+
+        </section>
+
+
+        
+
+        <footer>
+
+            <span>💜 Small steps every day </span>
+
+            <strong>Keep going!</strong>
+
+        </footer>
+
+    </main>
+
+</div>
+
+
+<script src="app.js"></script>
+
+</body>
+</html>
